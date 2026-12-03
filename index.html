@@ -7,24 +7,26 @@
   <title>Master's Survey</title>
 
   <script>
-    // Survey links (S4 temporarily excluded)
+    // All four survey links
     const links = [
-      "https://forms.gle/GMeimJPMngdSL6N56", // S1: 22 x H
-      "https://forms.gle/2wUkD9VgWMyGDFuS6", // S2: 6 x L
-      "https://forms.gle/nzCpU3xFkpR7MhLg8"  // S3: 22 x L
+      "https://forms.gle/GMeimJPMngdSL6N56", // S1: 22 x High
+      "https://forms.gle/2wUkD9VgWMyGDFuS6", // S2: 6 x Low
+      "https://forms.gle/nzCpU3xFkpR7MhLg8", // S3: 22 x Low
+      "https://forms.gle/czfGEoFwYauKNb59A"  // S4: 6 x High
     ];
 
-    // Randomly select one survey
-    function randomRedirect() {
-      const randomIndex = Math.floor(Math.random() * links.length);
-      const chosenUrl = links[randomIndex];
+    // Select one survey randomly
+    const randomIndex = Math.floor(Math.random() * links.length);
+    const chosenUrl = links[randomIndex];
 
-      // Redirect to the selected survey
-      window.location.replace(chosenUrl);
-    }
+    // Redirect to the selected survey
+    window.onload = function () {
+      document.getElementById("backup-link").href = chosenUrl;
 
-    // Run when the page loads
-    window.onload = randomRedirect;
+      setTimeout(function () {
+        window.location.replace(chosenUrl);
+      }, 1000);
+    };
   </script>
 </head>
 
@@ -33,14 +35,9 @@
     Please wait. You are being directed to your assigned survey...
   </p>
 
-  <p style="text-align: center;">
+  <p style="font-family: Arial; text-align: center;">
     If nothing happens,
     <a id="backup-link" href="#">click here</a>.
   </p>
-
-  <script>
-    // Backup link if automatic redirection does not work
-    document.getElementById("backup-link").href = links[0];
-  </script>
 </body>
 </html>
